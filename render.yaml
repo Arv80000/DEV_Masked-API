@@ -1,0 +1,19 @@
+# ─────────────────────────────────────────────
+#  Render.com Deployment Configuration
+#  https://render.com/docs/render-yaml-reference
+# ─────────────────────────────────────────────
+
+services:
+  - type: web
+    name: vapi-https-proxy
+    runtime: node
+    buildCommand: npm install
+    startCommand: node index.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: API_BASE_URL
+        value: http://34.100.132.91
+      - key: PORT
+        value: 3000
+      # Add PROXY_SECRET in the Render dashboard for security
